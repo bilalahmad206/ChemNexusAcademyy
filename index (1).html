@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChemNexus Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:    #0D1B2A;
+      --gold:    #C9973A;
+      --gold-lt: #E8C47A;
+      --cream:   #F7F2EA;
+      --slate:   #3D5166;
+      --mist:    #EAF1F8;
+      --white:   #FFFFFF;
+      --text:    #1A2738;
+      --sub:     #5A6A7A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(13, 27, 42, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 151, 58, 0.3);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo .atom {
+      width: 34px; height: 34px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+
+    .nav-logo .atom::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .nav-logo .atom::after {
+      content: '';
+      position: absolute;
+      width: 100%; height: 40%;
+      border: 1.5px solid var(--gold-lt);
+      border-radius: 50%;
+      transform: rotate(-35deg);
+      opacity: 0.5;
+    }
+
+    .nav-logo span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo span em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 8px 20px !important;
+      border-radius: 4px;
+      font-weight: 600 !important;
+      color: var(--navy) !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-lt) !important; color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 100px 5% 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative grid */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,151,58,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,151,58,0.07) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Gold orb glow */
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(201,151,58,0.18) 0%, transparent 70%);
+      top: -80px; right: -80px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 36px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 .accent {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.62);
+      max-width: 520px;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions {
+      display: flex; gap: 16px; flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 32px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+    .btn-ghost {
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.8);
+      padding: 14px 32px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Stats bar — sits below hero content */
+    .hero-stats {
+      position: relative; z-index: 2;
+      display: flex; gap: 40px;
+      padding: 32px 0;
+      border-top: 1px solid rgba(201,151,58,0.2);
+      margin-top: 48px;
+    }
+
+    /* External scholarship links section */
+    .hero-links { margin-top: 40px; }
+
+    .hero-links-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 14px;
+    }
+
+    .hero-links-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-links-grid .btn-ghost { padding: 10px 20px; font-size: 0.78rem; }
+
+    .stat { text-align: center; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-top: 4px;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 100px 5%; }
+
+    .section-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--sub);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+
+    /* ── SCHOLARSHIPS ── */
+    #scholarships { background: var(--white); }
+
+    .scholarships-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .schol-card {
+      border: 1px solid #E2DDD5;
+      border-radius: 8px;
+      padding: 28px;
+      position: relative;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--white);
+    }
+
+    .schol-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 32px rgba(13,27,42,0.09);
+    }
+
+    .schol-badge {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .badge-open   { background: #E6F5EE; color: #1A7A42; }
+    .badge-closing{ background: #FFF3E0; color: #C26A00; }
+    .badge-new    { background: #EDE7FF; color: #5B2DB0; }
+
+    .schol-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .schol-name {
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .schol-desc {
+      font-size: 0.85rem;
+      color: var(--sub);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .schol-meta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--sub);
+      margin-bottom: 22px;
+    }
+
+    .schol-meta span {
+      display: flex; align-items: center; gap: 5px;
+    }
+
+    .schol-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: gap 0.2s;
+    }
+
+    .schol-link:hover { gap: 10px; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--navy); }
+
+    #testimonials .section-title { color: var(--white); }
+    #testimonials .section-sub   { color: rgba(255,255,255,0.5); }
+    #testimonials .section-tag   { color: var(--gold); }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .testi-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,151,58,0.2);
+      border-radius: 8px;
+      padding: 32px 28px;
+      transition: background 0.2s;
+    }
+
+    .testi-card:hover { background: rgba(255,255,255,0.09); }
+
+    .testi-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .testi-text {
+      font-size: 0.93rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .testi-author {
+      display: flex; align-items: center; gap: 14px;
+    }
+
+    .testi-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--slate), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .testi-info-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .testi-info-role {
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    /* ── GUIDES ── */
+    #guides { background: var(--mist); }
+
+    .guides-list {
+      display: flex; flex-direction: column; gap: 16px;
+      max-width: 860px;
+    }
+
+    .guide-row {
+      display: flex; align-items: center; gap: 24px;
+      background: var(--white);
+      border-radius: 8px;
+      padding: 24px 28px;
+      border: 1px solid #DDE8F2;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .guide-row:hover {
+      border-color: var(--gold);
+      box-shadow: 0 6px 24px rgba(13,27,42,0.08);
+    }
+
+    .guide-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 44px;
+      opacity: 0.6;
+    }
+
+    .guide-content { flex: 1; }
+
+    .guide-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .guide-desc {
+      font-size: 0.84rem;
+      color: var(--sub);
+      line-height: 1.6;
+    }
+
+    .guide-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      background: #EDF2FF;
+      color: #3B5BDB;
+      padding: 4px 10px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .guide-arrow {
+      font-size: 1.2rem;
+      color: var(--gold);
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .guide-row:hover .guide-arrow { opacity: 1; transform: translateX(4px); }
+
+    /* ── NEWSLETTER ── */
+    #newsletter {
+      background: var(--gold);
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    #newsletter .section-tag  { color: var(--navy); opacity: 0.6; }
+    #newsletter .section-title { color: var(--navy); margin-bottom: 12px; }
+
+    #newsletter p {
+      color: rgba(13,27,42,0.7);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto 36px;
+      line-height: 1.65;
+    }
+
+    .nl-form {
+      display: flex; gap: 12px;
+      max-width: 460px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nl-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .nl-form input::placeholder { color: rgba(255,255,255,0.4); }
+
+    .nl-form button {
+      padding: 14px 28px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .nl-form button:hover { opacity: 0.85; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 32px 5%;
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(201,151,58,0.15);
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-inner > * {
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero-inner > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-inner > *:nth-child(2) { animation-delay: 0.2s; }
+    .hero-inner > *:nth-child(3) { animation-delay: 0.32s; }
+    .hero-inner > *:nth-child(4) { animation-delay: 0.44s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-stats { position: static; margin-top: 48px; flex-wrap: wrap; gap: 28px; }
+      .hero { flex-direction: column; padding-bottom: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="atom"></div>
+    <span>Chem<em>Nexus</em> Academy</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#scholarships">Scholarships</a></li>
+    <li><a href="#testimonials">Seniors</a></li>
+    <li><a href="#guides">Guides</a></li>
+    <li><a href="#newsletter" class="nav-cta">Join Free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">For All Students, By Those Who Made It</p>
+    <h1>
+      Your Path to
+      <span class="accent">Global Opportunities</span>
+    </h1>
+    <p class="hero-sub">
+      ChemNexus Academy connects ambitious Pakistani students with fully-funded scholarships, senior mentors, and step-by-step application guides — everything in one place.
+    </p>
+    <div class="hero-actions">
+      <!-- Main buttons -->
+      <a href="#scholarships" class="btn-primary">Browse Scholarships</a>
+      <a href="#guides" class="btn-ghost">View Guides</a>
+    </div>
+
+    <!-- External scholarship links -->
+    <div class="hero-links">
+      <p class="hero-links-label">Explore Official Scholarship Portals</p>
+      <div class="hero-links-grid">
+        <a href="https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
+           class="btn-ghost" target="_blank" rel="noopener noreferrer">Erasmus Mundus Joint Masters</a>
+
+        <a href="https://www.daad.de/en/studying-in-germany/scholarships/daad-scholarships/"
+           class="btn-ghost" target="_blank" rel="noopener noreferrer">DAAD Scholarships Germany</a>
+
+        <a href="https://www.chevening.org/scholarships/"
+           class="btn-ghost" target="_blank" rel="noopener noreferrer">Chevening Scholarships (UK)</a>
+
+        <a href="https://fulbright.state.gov/"
+           class="btn-ghost" target="_blank" rel="noopener noreferrer">Fulbright Program (USA)</a>
+
+        <a href="https://www.commonwealthscholarships.ac.uk/"
+           class="btn-ghost" target="_blank" rel="noopener noreferrer">Commonwealth Scholarships</a>
+
+        <a href="https://www.scholarships.gc.ca/schol-bours/index.aspx"
+           class="btn-ghost" target="_blank" rel="noopener noreferrer">Canada Government Scholarships</a>
+
+        <a href="https://www.aauw.org/resources/programs/fellowships-grants/"
+           class="btn-ghost" target="_blank" rel="noopener noreferrer">AAUW Fellowships &amp; Grants</a>
+      </div>
+    </div>
+
+  </div><!-- end hero-inner -->
+
+  <!-- Stats bar — sits at bottom of hero, fully separate from hero-inner -->
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">120+</div>
+      <div class="stat-label">Scholarships</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">340+</div>
+      <div class="stat-label">Students Guided</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">28</div>
+      <div class="stat-label">Countries</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SCHOLARSHIPS -->
+<section id="scholarships">
+  <p class="section-tag">Funding Opportunities</p>
+  <h2 class="section-title">Latest Scholarship Openings</h2>
+  <p class="section-sub">
+    Hand-picked, verified, and updated weekly. Filter by country, field, or deadline — and apply before the rest find out.
+  </p>
+
+  <div class="scholarships-grid">
+
+    <div class="schol-card">
+      <span class="schol-badge badge-open">Open</span>
+      <div class="schol-amount">£18,000</div>
+      <div class="schol-name">Commonwealth Scholarship 2025 — UK</div>
+      <div class="schol-desc">Full funding for Masters and PhD students from developing Commonwealth countries. Covers tuition, living costs, and airfare.</div>
+      <div class="schol-meta">
+        <span>🎓 Masters / PhD</span>
+        <span>📅 Dec 15, 2025</span>
+        <span>🇬🇧 United Kingdom</span>
+      </div>
+      <a href="https://cscuk.fcdo.gov.uk/about-us/scholarships/" class="schol-link" target="_blank" rel="noopener noreferrer">Apply Now →</a>
+    
+    </div>
+
+    <div class="schol-card">
+      <span class="schol-badge badge-closing">Closing Soon</span>
+      <div class="schol-amount">Full Ride</div>
+      <div class="schol-name">DAAD Scholarship — Germany</div>
+      <div class="schol-desc">German Academic Exchange scholarship covering full tuition, health insurance, and monthly stipend for graduate programs.</div>
+      <div class="schol-meta">
+        <span>🎓 Masters / PhD</span>
+        <span>📅 Oct 31, 2025</span>
+        <span>🇩🇪 Germany</span>
+      </div>
+      <a href="#" class="schol-link">View Details →</a>
+    </div>
+
+    <div class="schol-card">
+      <span class="schol-badge badge-new">New</span>
+      <div class="schol-amount">$45,000</div>
+      <div class="schol-name">Fulbright Program — USA</div>
+      <div class="schol-desc">Prestigious US government scholarship for Pakistani students pursuing graduate studies. Highly competitive but worth every effort.</div>
+      <div class="schol-meta">
+        <span>🎓 Masters</span>
+        <span>📅 Nov 10, 2025</span>
+        <span>🇺🇸 United States</span>
+      </div>
+      <a href="#" class="schol-link">Learn More →</a>
+    </div>
+
+    <div class="schol-card">
+      <span class="schol-badge badge-open">Open</span>
+      <div class="schol-amount">€12,000</div>
+      <div class="schol-name">Erasmus+ Masters — EU</div>
+      <div class="schol-desc">Study across multiple European countries with full funding. Joint degree programs available in STEM, business, and social sciences.</div>
+      <div class="schol-meta">
+        <span>🎓 Masters</span>
+        <span>📅 Jan 20, 2026</span>
+        <span>🇪🇺 Europe</span>
+      </div>
+      <a href="#" class="schol-link">Apply Now →</a>
+    </div>
+
+    <div class="schol-card">
+      <span class="schol-badge badge-open">Open</span>
+      <div class="schol-amount">Full Ride</div>
+      <div class="schol-name">HEC Overseas Scholarship</div>
+      <div class="schol-desc">Government-funded scholarship for Pakistani nationals to pursue PhDs abroad. Bond requirement applies upon return.</div>
+      <div class="schol-meta">
+        <span>🎓 PhD</span>
+        <span>📅 Feb 5, 2026</span>
+        <span>🇵🇰 Pakistan Gov.</span>
+      </div>
+      <a href="#" class="schol-link">View Details →</a>
+    </div>
+
+    <div class="schol-card">
+      <span class="schol-badge badge-new">New</span>
+      <div class="schol-amount">CAD 25,000</div>
+      <div class="schol-name">Vanier Canada Graduate Scholarship</div>
+      <div class="schol-desc">For doctoral students demonstrating leadership and high academic achievement. Open to international students at Canadian universities.</div>
+      <div class="schol-meta">
+        <span>🎓 PhD</span>
+        <span>📅 Nov 1, 2025</span>
+        <span>🇨🇦 Canada</span>
+      </div>
+      <a href="#" class="schol-link">Learn More →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="section-tag">Senior Voices</p>
+  <h2 class="section-title">They Were Once in Your Shoes</h2>
+  <p class="section-sub">
+    Real stories from Pakistani students who navigated the system, won funding, and want to help you do the same.
+  </p>
+
+  <div class="testi-grid">
+
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">I applied to 14 scholarships in one cycle. ChemNexus helped me find three I had never heard of — I got two of them. The SOP guide alone was a game-changer for me.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AA</div>
+        <div>
+          <div class="testi-info-name">Ayesha Anwar</div>
+          <div class="testi-info-role">MSc Chemistry — University of Edinburgh, UK</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">The seniors on this platform told me exactly what to write in my Fulbright interview. Honest, practical advice — not the generic stuff you find on YouTube. I'm now in my second year at MIT.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">ZK</div>
+        <div>
+          <div class="testi-info-name">Zain Khan</div>
+          <div class="testi-info-role">PhD Materials Science — MIT, USA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Coming from a small city in Punjab, I had zero network. ChemNexus gave me access to seniors at top universities who answered my emails. It felt like having an older sibling abroad.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SM</div>
+        <div>
+          <div class="testi-info-name">Sara Malik</div>
+          <div class="testi-info-role">MSc Data Science — TU Munich, Germany</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GUIDES -->
+<section id="guides">
+  <p class="section-tag">Step-by-Step Resources</p>
+  <h2 class="section-title">Guides That Actually Help</h2>
+  <p class="section-sub">
+    No fluff. Each guide is written by students who went through the process — and condensed everything you need to know.
+  </p>
+
+  <div class="guides-list">
+
+    <a href="#" class="guide-row">
+      <div class="guide-num">01</div>
+      <div class="guide-content">
+        <div class="guide-title">How to Write an SOP That Gets You Shortlisted</div>
+        <div class="guide-desc">Structure, tone, what to include and what to cut — with annotated examples from successful applicants.</div>
+      </div>
+      <span class="guide-tag">SOP Writing</span>
+      <span class="guide-arrow">→</span>
+    </a>
+
+    <a href="#" class="guide-row">
+      <div class="guide-num">02</div>
+      <div class="guide-content">
+        <div class="guide-title">Cold Emailing Professors: A Template That Works</div>
+        <div class="guide-desc">How to reach out to potential supervisors abroad — subject lines, body structure, and follow-up timing.</div>
+      </div>
+      <span class="guide-tag">Email Outreach</span>
+      <span class="guide-arrow">→</span>
+    </a>
+
+    <a href="#" class="guide-row">
+      <div class="guide-num">03</div>
+      <div class="guide-content">
+        <div class="guide-title">Fulbright Pakistan: The Complete Application Breakdown</div>
+        <div class="guide-desc">Timeline, documents, interview prep, and common mistakes — from applicants who got it.</div>
+      </div>
+      <span class="guide-tag">Fulbright</span>
+      <span class="guide-arrow">→</span>
+    </a>
+
+    <a href="#" class="guide-row">
+      <div class="guide-num">04</div>
+      <div class="guide-content">
+        <div class="guide-title">IELTS vs TOEFL: Which One to Take & How to Score 7+</div>
+        <div class="guide-desc">A practical breakdown of both tests with study resources that worked for Pakistani students.</div>
+      </div>
+      <span class="guide-tag">English Tests</span>
+      <span class="guide-arrow">→</span>
+    </a>
+
+    <a href="#" class="guide-row">
+      <div class="guide-num">05</div>
+      <div class="guide-content">
+        <div class="guide-title">How to Get a Strong LOR From Your Professor</div>
+        <div class="guide-desc">When to ask, what to brief your professor about, and how to make their letter stand out for you.</div>
+      </div>
+      <span class="guide-tag">Recommendation</span>
+      <span class="guide-arrow">→</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <p class="section-tag">Stay Ahead</p>
+  <h2 class="section-title">New Scholarships, Every Week</h2>
+  <p>Join 2,000+ Pakistani students getting curated scholarship alerts, guide drops, and senior AMAs — straight to their inbox.</p>
+  <div class="nl-form">
+    <input type="email" placeholder="your@email.com" />
+    <button type="button">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>ChemNexus Academy</span>. Built for Pakistani students. Made with 🤍 by those who've been there.</p>
+</footer>
+
+</body>
+</html>
